@@ -124,8 +124,7 @@
 
   <script>
     const SB_URL = 'https://nhmmfriwthsvacfsrchd.supabase.co'
-    const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5obW1mcml3dGhzdmFjZnNyY2hkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5MjYzMjQsImV4cCI6MjA5NDUwMjMyNH0.FIN04Hjcsm6oMMpHB-lFG4_-FBByjtWX7HtezoHL1-o'
-    const SB_SERVICE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5obW1mcml3dGhzdmFjZnNyY2hkIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3ODkyNjMyNCwiZXhwIjoyMDk0NTAyMzI0fQ.0Uj1BQyalAihRmLsfWAT4AU-1kmIdn7roFbGNUG9BgQ'
+    const SB_KEY = 'sb_publishable_oHgednjKiU-1St4rsQPcnw_JEdLMACv'
     const DISCORD_CLIENT_ID = '1490588158985900062'
     const REDIRECT_URI = encodeURIComponent(window.location.href.split('?')[0])
     const ALLOWED_USER_ID = '794832846228684800' // Your Discord user ID
@@ -174,8 +173,8 @@
       const opts = {
         method,
         headers: {
-          apikey: SB_ANON,
-          Authorization: `Bearer ${SB_ANON}`,
+          apikey: SB_KEY,
+          Authorization: `Bearer ${SB_KEY}`,
           'Content-Type': 'application/json',
           Prefer: method === 'POST' ? 'return=representation' : ''
         }
@@ -218,8 +217,8 @@
       const res = await fetch(`${SB_URL}/rest/v1/hidden_variables`, {
         method: 'POST',
         headers: {
-          apikey: SB_SERVICE,
-          Authorization: `Bearer ${SB_SERVICE}`,
+          apikey: SB_KEY,
+          Authorization: `Bearer ${SB_KEY}`,
           'Content-Type': 'application/json',
           Prefer: 'return=representation'
         },
