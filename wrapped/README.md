@@ -1,23 +1,29 @@
 # wrapped
 
-The weekly Discord "Wrapped" story, as a static page for GitHub Pages.
+**This is the final Wrapped built in this style.** Everything here was
+written by hand — one page, one set of hardcoded numbers, one story per
+edition, for one group of people. It covers 11 July to 30 November 2026,
+across three servers: The Amazing Digital Circus, Twink SMP, and FF SMP.
 
-- `index.html` — the whole thing: plain HTML/CSS/vanilla JS, no build step,
-  no external framework or script dependency. Open it directly or serve it
-  as-is. The stats inside are hardcoded, not fetched at runtime.
-- `names.json` — a reference cache of Discord `user_id` -> `{name, avatar}`
-  and `channel_id` -> name, so IDs pulled from Supabase's `wrapped_messages`
-  / `wrapped_reactions` tables can be resolved to real names without having
-  to ask again each time. Not loaded by `index.html` at runtime — it's a
-  lookup used when hand-editing the hardcoded stats for a new week.
+It is kept as an archive. The successor is a generated, multi-server
+version that builds a wrapped for any guild from aggregated data, rather
+than being written by hand each time.
 
-## Updating for a new week
+## Files
 
-1. Query the `wrapped_messages` / `wrapped_reactions` tables in Supabase
-   for the date range you want (total messages, per-user counts, per-hour
-   counts, per-day counts, top emoji, most-reacted message).
-2. Resolve the `user_id` / `channel_id` values via `names.json`. Add any
-   new IDs to `names.json` as you learn their names.
-3. Edit the hardcoded values directly in `index.html` (the `data-count`
-   attributes, the avatar `src`, and the text content in each `.scene`
-   block).
+- `index.html` — the final edition. Self-contained: plain HTML, CSS and
+  vanilla JS, no build step, no dependencies. Ten acts covering the whole
+  arc from the Minecraft Saturday to FF SMP.
+- `names.json` — the ID-to-name lookup accumulated over the project.
+  Superseded by the `wrapped_names` table, kept for provenance.
+
+## A note on the data
+
+Message counts come from `wrapped_messages` in Supabase, which recorded
+one row per message. It is frozen as of 6 December 2026 (10,230 rows) and
+has been aggregated into the v2 schema.
+
+The story deliberately ends at **30 November**. December has a logging
+gap from the 1st to the 5th caused by a host outage, and a gap is not the
+same thing as a quiet server — a distinction this project got wrong once
+and would rather not repeat.
